@@ -4,26 +4,26 @@ Análise exploratória do trabalho de Métodos de Computação Experimental e Qu
 
 ## Dados
 
-A Open University produziu a [OULAD](https://doi.org/10.24432/C5KK69). Usamos a cópia da UCI acessada em 2 de novembro de 2026, sob licença CC BY 4.0. Baixe o [ZIP da UCI](https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip) e extraia os CSVs diretamente em uma pasta chamada `open+university+learning+analytics+dataset`, ao lado de `Reproducao`. A estrutura deve ficar assim:
+A Open University produziu a [OULAD](https://doi.org/10.24432/C5KK69). Usamos a cópia da UCI acessada em 2 de novembro de 2026, sob licença CC BY 4.0. Baixe o [ZIP da UCI](https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip) e extraia os CSVs diretamente em uma pasta chamada `open+university+learning+analytics+dataset`, na raiz do repositório, ao lado de `analise.py`. A estrutura deve ficar assim:
 
 ```text
-├── open+university+learning+analytics+dataset/
-│   ├── assessments.csv
-│   ├── studentAssessment.csv
-│   ├── studentInfo.csv
-│   ├── studentRegistration.csv
-│   └── studentVle.csv
-└── Reproducao/
-    ├── analise.py
-    ├── README.md
-    └── requirements.txt
+engajamento-oulad/
+├── analise.py
+├── README.md
+├── requirements.txt
+└── open+university+learning+analytics+dataset/
+    ├── assessments.csv
+    ├── studentAssessment.csv
+    ├── studentInfo.csv
+    ├── studentRegistration.csv
+    └── studentVle.csv
 ```
 
 Os demais arquivos do ZIP podem permanecer na pasta da base.
 
 ## Execução
 
-Com Python 3.12, entre na pasta `Reproducao`. No Windows, execute:
+Com Python 3.12, abra o terminal na raiz do repositório. No Windows, execute:
 
 ```powershell
 python -m venv .venv
@@ -40,4 +40,3 @@ O script lê os dados brutos e grava as saídas em `resultados/`. O diário regi
 - Figura 1 do artigo em `resultados/notas_por_grupo.png`, com a distribuição das notas dos grupos da oferta CCC 2014J.
 - Figura 2 em `resultados/diferencas_por_oferta.png`, com a diferença média B − A e o IC bilateral de 95% para cada uma das 22 ofertas. O gráfico destaca a oferta com a maior amostra elegível.
 
-Ao disponibilizar o material em um repositório, mantenha o script, este README e o arquivo de dependências na subpasta `Reproducao`. Os CSVs brutos podem ser obtidos pelo link da UCI.

@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter, MultipleLocator
 
 PROJECT = Path(__file__).resolve().parent
-RAW = PROJECT.parent / 'open+university+learning+analytics+dataset'
+RAW = PROJECT / 'open+university+learning+analytics+dataset'
 OUT = PROJECT / 'resultados'
 OUT.mkdir(exist_ok=True)
 keys = ['code_module', 'code_presentation', 'id_student']
