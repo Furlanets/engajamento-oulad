@@ -7,6 +7,7 @@ from scipy import stats
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 
 PROJECT = Path(__file__).resolve().parent
 RAW = PROJECT.parent / 'open+university+learning+analytics+dataset'
@@ -39,6 +40,44 @@ def bootstrap_cohen_ci(low, high, repetitions, seed):
         return np.nan, np.nan, 0
     lower, upper = np.quantile(valid_effects, [0.025, 0.975])
     return lower, upper, valid_effects.size
+
+
+def plot_offer_intervals(tests, selected_offer, path):
+    """Gera a Figura 2 com a diferença B − A e o IC de cada oferta."""
+    fig, ax = plt.subplots(figsize=(4.05, 5.0), dpi=260)
+    ax.axvline(0, color='#515151', lw=0.85, linestyle='--', zorder=1)
+    labels = []
+    for i, row in enumerate(tests.itertuples(index=False)):
+        label = f'{row.module} {row.presentation}'
+        labels.append(label)
+        highlight = label == selected_offer
+        color = '#0e5877' if highlight else '#536474'
+        if highlight:
+            ax.axhspan(i - .44, i + .44, color='#e5f2f7', zorder=0)
+        errors = [[row.diferenca - row.ic95_inferior], [row.ic95_superior - row.diferenca]]
+        ax.errorbar(
+            row.diferenca, i, xerr=errors, fmt='s' if highlight else 'o',
+            color=color, markersize=4.6 if highlight else 3.2, capsize=2, lw=1.05, zorder=3,
+        )
+    ax.set_yticks(range(len(labels)), labels=labels, fontsize=8.2)
+    for label in ax.get_yticklabels():
+        if label.get_text() == selected_offer:
+            label.set_color('#0e5877')
+            label.set_fontweight('bold')
+    ax.invert_yaxis()
+    ax.tick_params(axis='y', length=0, pad=4)
+    ax.tick_params(axis='x', labelsize=8.5, length=3)
+    ax.xaxis.set_major_locator(MultipleLocator(5))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: f'{value:.0f}'.replace('-', '−')))
+    ax.grid(axis='x', color='#e6eaec', lw=.65)
+    ax.set_axisbelow(True)
+    ax.set_xlabel('Diferença média B − A (pontos)', fontsize=9.5)
+    for side in ('top', 'right', 'left'):
+        ax.spines[side].set_visible(False)
+    ax.spines['bottom'].set_color('#8d989e')
+    fig.tight_layout(pad=.45)
+    fig.savefig(path)
+    plt.close(fig)
 
 
 a = read('assessments.csv')
@@ -104,6 +143,7 @@ with (OUT/'diario.json').open('w',encoding='utf-8') as f: json.dump(counts,f,ens
 # Recorte ilustrativo escolhido pelo maior n elegível; não é confirmação pré-registrada.
 if len(tests):
     chosen=tests.assign(n=tests.n_baixo+tests.n_alto).sort_values(['n','module','presentation'],ascending=[False,True,True]).iloc[0]
+    plot_offer_intervals(tests, f'{chosen.module} {chosen.presentation}', OUT / 'diferencas_por_oferta.png')
     g=base[(base.code_module==chosen.module)&(base.code_presentation==chosen.presentation)]
     low = g.loc[g.grupo == 'baixo', 'score'].to_numpy()
     high = g.loc[g.grupo == 'alto', 'score'].to_numpy()
